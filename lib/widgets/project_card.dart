@@ -6,6 +6,7 @@ import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/widgets/auth_guard.dart';
 import 'package:provider/provider.dart';
 import 'package:myportofolio_mobile/screens/project_list_screen.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
 
 // Kartu Tombol Menu (menampilkan ikon dan nama menu, bisa ditekan)
 class ItemCard extends StatelessWidget {
@@ -35,6 +36,13 @@ class ItemCard extends StatelessWidget {
                 builder: (context) => const ProjectListScreen(),
               ),
             );
+          } else if (item.name == "Lihat Pengalaman") {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const ExperienceListScreen(),
+              ),
+            );
           } else if (item.name == "Tambah Proyek") {
             final allowed = await ensureLoggedIn(context);
             if (!allowed || !context.mounted) return;
@@ -43,6 +51,8 @@ class ItemCard extends StatelessWidget {
               MaterialPageRoute(builder: (context) => const ProjectFormPage()),
             );
           } else if (item.name == "Tambah Pengalaman") {
+            final allowed = await ensureLoggedIn(context);
+            if (!allowed || !context.mounted) return;
             Navigator.push(
               context,
               MaterialPageRoute(
